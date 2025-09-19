@@ -1,0 +1,10 @@
+fastapi
+uvicorn[standard]
+python-multipart
+SQLAlchemy
+pydantic
+requests
+PyPDF2
+python-dotenv
+aiofiles
+huggingface-hub

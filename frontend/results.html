@@ -1,0 +1,29 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Results</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="p-4">
+  <h1>Recommendations</h1>
+  <div id="matches"></div>
+<script>
+const API="http://localhost:8000/api";
+const id=new URLSearchParams(location.search).get("id");
+async function run(){
+  const res=await fetch(API+"/recommendations/"+id,{method:"POST"});
+  const j=await res.json();
+  document.getElementById("matches").innerHTML=j.matches.map(m=>`
+    <div class="card mb-2"><div class="card-body">
+      <h5>${m.job} (${m.company})</h5>
+      <p><b>Score:</b> ${m.score}%</p>
+      <p><b>Matched:</b> ${m.matched.join(", ")}</p>
+      <p><b>Missing:</b> ${m.missing.join(", ")}</p>
+      <p>${m.explanation}</p>
+    </div></div>`).join("");
+}
+run();
+</script>
+</body>
+</html>
